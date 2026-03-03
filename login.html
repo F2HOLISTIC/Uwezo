@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USWAZI HUB — Ingia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a0f1e;
+  --navy2: #0d1528;
+  --navy3: #111d35;
+  --gold: #d4a843;
+  --gold2: #f0c060;
+  --pink: #e84393;
+  --pink2: #ff6bb5;
+  --white: #f0eee8;
+  --muted: #7a8aaa;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(212,168,67,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(232,67,147,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+
+/* Floating hearts */
+.hearts { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+.heart {
+  position:absolute;
+  font-size:20px;
+  opacity:0;
+  animation: floatUp 6s ease-in infinite;
+}
+.heart:nth-child(1) { left:10%; animation-delay:0s; font-size:14px; }
+.heart:nth-child(2) { left:25%; animation-delay:1.5s; font-size:22px; }
+.heart:nth-child(3) { left:45%; animation-delay:3s; font-size:16px; }
+.heart:nth-child(4) { left:65%; animation-delay:0.8s; font-size:24px; }
+.heart:nth-child(5) { left:80%; animation-delay:2.2s; font-size:18px; }
+.heart:nth-child(6) { left:90%; animation-delay:4s; font-size:12px; }
+
+@keyframes floatUp {
+  0% { bottom:-50px; opacity:0; transform:translateX(0) rotate(0deg); }
+  20% { opacity:0.6; }
+  80% { opacity:0.3; }
+  100% { bottom:110%; opacity:0; transform:translateX(30px) rotate(20deg); }
+}
+
+.container {
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  position:relative;
+  z-index:10;
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+
+.logo-wrap {
+  text-align:center;
+  margin-bottom:36px;
+}
+.logo-title {
+  font-family: 'Playfair Display', serif;
+  font-size:36px;
+  font-weight:900;
+  background: linear-gradient(135deg, var(--gold2), var(--pink2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:2px;
+}
+.logo-sub {
+  font-size:13px;
+  color:var(--muted);
+  margin-top:4px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.card {
+  background: rgba(13,21,40,0.95);
+  border: 1px solid rgba(212,168,67,0.2);
+  border-radius:24px;
+  padding:36px 32px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.tabs {
+  display:flex;
+  background:rgba(255,255,255,0.04);
+  border-radius:12px;
+  padding:4px;
+  margin-bottom:28px;
+  gap:4px;
+}
+.tab {
+  flex:1;
+  padding:10px;
+  border:none;
+  background:none;
+  color:var(--muted);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+.tab.active {
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  color:#fff;
+  font-weight:600;
+}
+
+.form { display:flex; flex-direction:column; gap:16px; }
+
+.input-group { position:relative; }
+.input-group label {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+  letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.input-group input, .input-group select {
+  width:100%;
+  padding:14px 16px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(212,168,67,0.15);
+  border-radius:12px;
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  outline:none;
+  transition:all 0.3s;
+  -webkit-appearance:none;
+}
+.input-group input:focus, .input-group select:focus {
+  border-color:var(--gold);
+  background:rgba(212,168,67,0.06);
+  box-shadow:0 0 0 3px rgba(212,168,67,0.1);
+}
+.input-group select option { background:var(--navy2); }
+
+.btn-main {
+  width:100%;
+  padding:16px;
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  border:none;
+  border-radius:14px;
+  color:#fff;
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:8px;
+  transition:all 0.3s;
+  letter-spacing:0.5px;
+  position:relative;
+  overflow:hidden;
+}
+.btn-main::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.btn-main:hover::after { opacity:1; }
+.btn-main:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(232,67,147,0.35); }
+.btn-main:active { transform:translateY(0); }
+
+.divider {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:8px 0;
+  position:relative;
+}
+.divider::before, .divider::after {
+  content:'';
+  position:absolute;
+  top:50%;
+  width:35%;
+  height:1px;
+  background:rgba(255,255,255,0.08);
+}
+.divider::before { left:0; }
+.divider::after { right:0; }
+
+.error-msg {
+  background:rgba(232,67,147,0.1);
+  border:1px solid rgba(232,67,147,0.3);
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:13px;
+  color:var(--pink2);
+  display:none;
+}
+.error-msg.show { display:block; }
+
+.success-msg {
+  background:rgba(212,168,67,0.1);
+  border:1px solid rgba(212,168,67,0.3);
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:13px;
+  color:var(--gold2);
+  display:none;
+  text-align:center;
+}
+.success-msg.show { display:block; }
+
+.loading { display:none; }
+.loading.show { display:inline-block; }
+
+.terms {
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  margin-top:12px;
+  line-height:1.6;
+}
+.terms a { color:var(--gold); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="hearts">
+  <div class="heart">💛</div>
+  <div class="heart">🩷</div>
+  <div class="heart">💛</div>
+  <div class="heart">🩷</div>
+  <div class="heart">💛</div>
+  <div class="heart">🩷</div>
+</div>
+
+<div class="container">
+  <div class="logo-wrap">
+    <div class="logo-title">USWAZI HUB</div>
+    <div class="logo-sub">Pata Upendo wa Kweli 🇹🇿</div>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('login')">Ingia</button>
+      <button class="tab" onclick="showTab('signup')">Jiandikishe</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm" class="form">
+      <div id="loginError" class="error-msg"></div>
+      <div class="input-group">
+        <label>Simu / Barua pepe</label>
+        <input type="email" id="loginEmail" placeholder="mfano@gmail.com" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label>Nywila</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn-main" onclick="handleLogin()">
+        <span id="loginText">Ingia Sasa</span>
+        <span class="loading" id="loginLoading">⏳ Inaingia...</span>
+      </button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div id="signupForm" class="form" style="display:none">
+      <div id="signupError" class="error-msg"></div>
+      <div id="signupSuccess" class="success-msg"></div>
+      <div class="input-group">
+        <label>Jina Kamili</label>
+        <input type="text" id="signupName" placeholder="Jina lako kamili">
+      </div>
+      <div class="input-group">
+        <label>Barua pepe</label>
+        <input type="email" id="signupEmail" placeholder="mfano@gmail.com" autocomplete="email">
+      </div>
+      <div class="input-group">
+        <label>Namba ya Simu</label>
+        <input type="tel" id="signupPhone" placeholder="+255 7XX XXX XXX">
+      </div>
+      <div class="input-group">
+        <label>Jinsia</label>
+        <select id="signupGender">
+          <option value="">Chagua jinsia...</option>
+          <option value="mwanaume">Mwanaume</option>
+          <option value="mwanamke">Mwanamke</option>
+          <option value="nyingine">Nyingine</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Tarehe ya Kuzaliwa</label>
+        <input type="date" id="signupDob">
+      </div>
+      <div class="input-group">
+        <label>Nywila</label>
+        <input type="password" id="signupPassword" placeholder="Nywila yenye nguvu" autocomplete="new-password">
+      </div>
+      <button class="btn-main" onclick="handleSignup()">
+        <span id="signupText">Jiandikishe Bure</span>
+        <span class="loading" id="signupLoading">⏳ Inajiandikisha...</span>
+      </button>
+      <p class="terms">Kwa kujiandikisha unakubali <a href="#">Masharti yetu</a> na <a href="#">Sera ya Faragha</a></p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+const supabase = createClient(
+  'https://ifaxieokhewuffspfpiy.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlmYXhpZW9raGV3dWZmc3BmcGl5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI0NzI4ODgsImV4cCI6MjA4ODA0ODg4OH0.uw46yXkUK2ZaeQTf8qKl3usdnZcJqHoWXCcuHazRID0'
+)
+
+// Check if already logged in
+supabase.auth.getSession().then(({ data: { session } }) => {
+  if (session) window.location.href = '/dashboard.html'
+})
+
+window.showTab = (tab) => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'))
+  event.target.classList.add('active')
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'flex' : 'none'
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'flex' : 'none'
+}
+
+window.handleLogin = async () => {
+  const email = document.getElementById('loginEmail').value.trim()
+  const password = document.getElementById('loginPassword').value
+  const errEl = document.getElementById('loginError')
+  const btnText = document.getElementById('loginText')
+  const loading = document.getElementById('loginLoading')
+
+  if (!email || !password) {
+    errEl.textContent = 'Tafadhali jaza barua pepe na nywila'
+    errEl.classList.add('show')
+    return
+  }
+
+  btnText.style.display = 'none'
+  loading.classList.add('show')
+  errEl.classList.remove('show')
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+
+  if (error) {
+    errEl.textContent = error.message === 'Invalid login credentials'
+      ? 'Barua pepe au nywila si sahihi' : error.message
+    errEl.classList.add('show')
+    btnText.style.display = 'inline'
+    loading.classList.remove('show')
+    return
+  }
+
+  window.location.href = '/dashboard.html'
+}
+
+window.handleSignup = async () => {
+  const name = document.getElementById('signupName').value.trim()
+  const email = document.getElementById('signupEmail').value.trim()
+  const phone = document.getElementById('signupPhone').value.trim()
+  const gender = document.getElementById('signupGender').value
+  const dob = document.getElementById('signupDob').value
+  const password = document.getElementById('signupPassword').value
+  const errEl = document.getElementById('signupError')
+  const successEl = document.getElementById('signupSuccess')
+  const btnText = document.getElementById('signupText')
+  const loading = document.getElementById('signupLoading')
+
+  if (!name || !email || !gender || !dob || !password) {
+    errEl.textContent = 'Tafadhali jaza sehemu zote'
+    errEl.classList.add('show')
+    return
+  }
+
+  // Age check - must be 18+
+  const age = Math.floor((new Date() - new Date(dob)) / (365.25 * 24 * 60 * 60 * 1000))
+  if (age < 18) {
+    errEl.textContent = 'Lazima uwe na umri wa miaka 18 au zaidi'
+    errEl.classList.add('show')
+    return
+  }
+
+  btnText.style.display = 'none'
+  loading.classList.add('show')
+  errEl.classList.remove('show')
+
+  // Create auth user
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name }
+    }
+  })
+
+  if (error) {
+    errEl.textContent = error.message
+    errEl.classList.add('show')
+    btnText.style.display = 'inline'
+    loading.classList.remove('show')
+    return
+  }
+
+  // Create profile
+  if (data.user) {
+    const username = name.toLowerCase().replace(/\s+/g, '_') + '_' + Math.floor(Math.random() * 999)
+    await supabase.from('profiles').insert({
+      id: data.user.id,
+      username,
+      full_name: name,
+      date_of_birth: dob,
+      gender,
+      phone_number: phone,
+      looking_for: 'wote'
+    })
+  }
+
+  successEl.textContent = '✅ Umefanikiwa! Angalia barua pepe yako kuthibitisha akaunti.'
+  successEl.classList.add('show')
+  btnText.style.display = 'inline'
+  loading.classList.remove('show')
+}
+</script>
+</body>
+</html>
